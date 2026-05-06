@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Success - PayGate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .success-anim { animation: scaleUp 0.5s ease-out forwards; }
+        @keyframes scaleUp { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-4">
+
+    <!-- Glowing Background effect for success -->
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500 rounded-full mix-blend-multiply filter blur-[100px] opacity-20"></div>
+
+    <div class="glass p-8 rounded-2xl w-full max-w-md z-10 text-center shadow-2xl success-anim">
+        
+        <div class="w-20 h-20 mx-auto bg-emerald-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(16,185,129,0.5)]">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+
+        <h2 class="text-3xl font-bold text-white mb-2">Payment Successful!</h2>
+        <p class="text-slate-400 mb-8">Your transaction was processed securely.</p>
+
+        <div class="bg-slate-800/50 rounded-lg p-4 mb-8 text-left border border-slate-700">
+            <div class="flex justify-between mb-2">
+                <span class="text-slate-400 text-sm">Transaction ID</span>
+                <span class="font-mono text-sky-400 text-sm" id="recTxnId">TXN123456</span>
+            </div>
+            <div class="flex justify-between mb-2">
+                <span class="text-slate-400 text-sm">Date & Time</span>
+                <span class="text-slate-300 text-sm" id="recDate">Oct 25, 2026</span>
+            </div>
+            <div class="flex justify-between mb-2">
+                <span class="text-slate-400 text-sm">Payment Method</span>
+                <span class="text-slate-300 text-sm" id="recMethod">Card</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-slate-700 mt-2">
+                <span class="text-slate-300 font-medium">Amount Paid</span>
+                <span class="font-bold text-white text-lg">₹<span id="recAmount">1000.00</span></span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <a href="dashboard.html" class="w-full py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-bold transition">
+                Return to Dashboard
+            </a>
+            <button onclick="window.print()" class="w-full py-3 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-800 transition">
+                Download Receipt
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const txn = JSON.parse(sessionStorage.getItem('latestTxn'));
+        if(txn) {
+            document.getElementById('recTxnId').textContent = txn.id;
+            document.getElementById('recAmount').textContent = txn.amount.toLocaleString();
+            document.getElementById('recMethod').textContent = txn.method;
+            document.getElementById('recDate').textContent = txn.date;
+        }
+    </script>
+</body>
+</html>

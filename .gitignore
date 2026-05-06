@@ -1,0 +1,11 @@
+# Binaries
+*.exe
+*.o
+*.out
+
+# Data
+backend/data/transactions.txt
+
+# OS files
+.DS_Store
+Thumbs.db

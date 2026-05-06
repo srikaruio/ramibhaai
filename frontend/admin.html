@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - PayGate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex flex-col">
+
+    <nav class="glass sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center">
+                <span class="font-bold text-xl text-indigo-400">PayGate Admin</span>
+            </div>
+            <div>
+                <a href="index.html" class="text-sm text-slate-300 hover:text-white transition">Exit Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow p-8">
+        <div class="max-w-7xl mx-auto space-y-8">
+            
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold">System Analytics</h1>
+                <button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded text-sm transition">Generate Report</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass p-6 rounded-xl border-l-4 border-indigo-500">
+                    <p class="text-slate-400 text-sm mb-1">Total Volume</p>
+                    <p class="text-2xl font-bold">₹1,245,000</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-l-4 border-emerald-500">
+                    <p class="text-slate-400 text-sm mb-1">Success Rate</p>
+                    <p class="text-2xl font-bold">98.5%</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-l-4 border-sky-500">
+                    <p class="text-slate-400 text-sm mb-1">Active Users</p>
+                    <p class="text-2xl font-bold">1,402</p>
+                </div>
+                <div class="glass p-6 rounded-xl border-l-4 border-red-500">
+                    <p class="text-slate-400 text-sm mb-1">Failed Txns</p>
+                    <p class="text-2xl font-bold">12</p>
+                </div>
+            </div>
+
+            <!-- Charts & Table -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Chart -->
+                <div class="glass p-6 rounded-xl lg:col-span-1 border border-slate-800">
+                    <h2 class="font-semibold mb-4 text-slate-200">Payment Methods</h2>
+                    <canvas id="methodsChart"></canvas>
+                </div>
+
+                <!-- Recent All Txns -->
+                <div class="glass p-6 rounded-xl lg:col-span-2 border border-slate-800">
+                    <h2 class="font-semibold mb-4 text-slate-200">Live Transaction Feed</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="text-slate-400 border-b border-slate-800">
+                                    <th class="pb-3">TXN ID</th>
+                                    <th class="pb-3">User</th>
+                                    <th class="pb-3">Method</th>
+                                    <th class="pb-3">Amount</th>
+                                    <th class="pb-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="py-3 font-mono text-indigo-400">TXN998877</td>
+                                    <td class="py-3">CUST001</td>
+                                    <td class="py-3">Card</td>
+                                    <td class="py-3 font-medium">₹5,000</td>
+                                    <td class="py-3"><span class="text-emerald-400">Success</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="py-3 font-mono text-indigo-400">TXN998878</td>
+                                    <td class="py-3">CUST402</td>
+                                    <td class="py-3">UPI</td>
+                                    <td class="py-3 font-medium">₹12,500</td>
+                                    <td class="py-3"><span class="text-emerald-400">Success</span></td>
+                                </tr>
+                                <tr class="border-b border-slate-800/50">
+                                    <td class="py-3 font-mono text-indigo-400">TXN998879</td>
+                                    <td class="py-3">CUST105</td>
+                                    <td class="py-3">Wallet</td>
+                                    <td class="py-3 font-medium">₹500</td>
+                                    <td class="py-3"><span class="text-red-400">Failed</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-mono text-indigo-400">TXN998880</td>
+                                    <td class="py-3">CUST899</td>
+                                    <td class="py-3">NetBanking</td>
+                                    <td class="py-3 font-medium">₹45,000</td>
+                                    <td class="py-3"><span class="text-emerald-400">Success</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Chart.js init
+        const ctx = document.getElementById('methodsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Card', 'UPI', 'Wallet', 'NetBanking'],
+                datasets: [{
+                    data: [45, 30, 15, 10],
+                    backgroundColor: [
+                        '#38bdf8', // sky
+                        '#818cf8', // indigo
+                        '#34d399', // emerald
+                        '#f472b6'  // pink
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#94a3b8' }
+                    }
+                },
+                cutout: '75%'
+            }
+        });
+    </script>
+</body>
+</html>
